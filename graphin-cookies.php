@@ -1,29 +1,29 @@
 <?php
 /**
  * Plugin Name:       Graph'in Cookies
- * Plugin URI:        https://github.com/graphin-wp/graphin-cookies
+ * Plugin URI:        https://github.com/Graphin/graphin-cookies
  * Description:       Bandeau de consentement aux cookies conforme aux recommandations de la CNIL. Blocage préalable des traceurs, Google Consent Mode v2, registre des consentements, politique de cookies générée. Reprend les couleurs du site.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            Graph'in
  * Author URI:        https://www.graph-in.fr
  * License:           GPL-2.0-or-later
  * Text Domain:       graphin-cookies
- * Update URI:        https://github.com/graphin-wp/graphin-cookies
+ * Update URI:        https://github.com/Graphin/graphin-cookies
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GCOOK_VERSION', '1.0.2' );
+define( 'GCOOK_VERSION', '1.0.3' );
 define( 'GCOOK_DB_VERSION', '1' );
 define( 'GCOOK_FILE', __FILE__ );
 define( 'GCOOK_BASENAME', plugin_basename( __FILE__ ) );
 define( 'GCOOK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GCOOK_URL', plugin_dir_url( __FILE__ ) );
-define( 'GCOOK_REPO', 'graphin-wp/graphin-cookies' );
+define( 'GCOOK_REPO', 'Graphin/graphin-cookies' );
 define( 'GCOOK_SLUG', 'graphin-cookies' );
 
 require_once GCOOK_DIR . 'includes/class-options.php';

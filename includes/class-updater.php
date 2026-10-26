@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Mises à jour depuis les releases GitHub du dépôt graphin-wp/graphin-cookies.
+ * Mises à jour depuis les releases GitHub du dépôt Graphin/graphin-cookies.
  * Passe par le mécanisme standard de WordPress : mises à jour automatiques, bouton « Mettre à jour »
  * et pilotage par la console fonctionnent sans rien de plus.
  */

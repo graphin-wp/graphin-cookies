@@ -72,7 +72,10 @@ class GCook_Shortcodes {
 		$services = GCook_Services::for_policy();
 		$months   = (int) $o['duration_months'];
 		$privacy  = GCook_Options::page_url( 'privacy_page' );
+		$legal    = GCook_Options::page_url( 'legal_page' );
 		$site     = get_bloginfo( 'name' );
+		$editor   = graphin_identity_get( 'legal_name', graphin_identity_get( 'org_name', $site ) );
+		$email    = graphin_identity_get( 'email' );
 
 		ob_start();
 		?>
@@ -139,6 +142,8 @@ class GCook_Shortcodes {
 			<h2>Paramétrer votre navigateur</h2>
 			<p>Vous pouvez aussi bloquer ou supprimer les cookies depuis les réglages de votre navigateur. La CNIL explique la marche à suivre sur <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/comment-se-proteger/maitriser-votre-navigateur" target="_blank" rel="noopener">cnil.fr</a>.</p>
 
+			<h2>Qui contacter</h2>
+			<p>Le responsable de ces traitements est <?php echo esc_html( $editor ); ?><?php if ( $email ) : ?>, joignable à <a href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a><?php endif; ?>.<?php if ( $legal ) : ?> Ses coordonnées complètes figurent dans les <a href="<?php echo esc_url( $legal ); ?>">mentions légales</a>.<?php endif; ?></p>
 			<?php if ( $privacy ) : ?>
 				<p>Pour en savoir plus sur la façon dont nous traitons vos données personnelles, consultez notre <a href="<?php echo esc_url( $privacy ); ?>">politique de confidentialité</a>.</p>
 			<?php endif; ?>

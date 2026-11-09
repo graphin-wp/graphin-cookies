@@ -70,7 +70,6 @@ class GCook_Admin {
 			}
 			$new['duration_months'] = isset( $in['duration_months'] ) ? max( 1, min( 13, absint( $in['duration_months'] ) ) ) : 6;
 			$new['policy_page']     = isset( $in['policy_page'] ) ? absint( $in['policy_page'] ) : 0;
-			$new['privacy_page']    = isset( $in['privacy_page'] ) ? absint( $in['privacy_page'] ) : 0;
 			if ( ! empty( $in['bump_revision'] ) ) {
 				$new['revision'] = (int) $o['revision'] + 1;
 			}
@@ -218,17 +217,9 @@ class GCook_Admin {
 		);
 		echo '<p class="description">Le shortcode <code>[graphin_cookies_politique]</code> génère le contenu à partir des services déclarés.</p></td></tr>';
 
-		echo '<tr><th scope="row"><label for="gcook-privacy">Page politique de confidentialité</label></th><td>';
-		wp_dropdown_pages(
-			array(
-				'name'              => 'privacy_page',
-				'id'                => 'gcook-privacy',
-				'selected'          => (int) $o['privacy_page'],
-				'show_option_none'  => '— Aucune —',
-				'option_none_value' => 0,
-			)
-		);
-		echo '<p class="description">Cette page n’est jamais modifiée par l’extension, elle est seulement mise en lien.</p></td></tr>';
+		echo '<tr><th scope="row">Pages légales</th><td>';
+		echo Graphin_Identity_Admin::summary( array( 'privacy_page', 'legal_page', 'legal_name', 'email' ) ); // phpcs:ignore
+		echo '<p class="description">Ces pages ne sont jamais modifiées par l’extension, elles sont seulement mises en lien. Elles viennent de la fiche d’identité commune aux extensions Graph’in.</p></td></tr>';
 
 		self::check( 'bump_revision', 'Redemander le consentement', 0, 'Cocher pour que tous les visiteurs voient à nouveau le bandeau (à faire si vous ajoutez un service). Version actuelle : ' . (int) $o['revision'] . '.' );
 	}

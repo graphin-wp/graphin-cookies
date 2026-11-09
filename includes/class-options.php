@@ -56,9 +56,9 @@ class GCook_Options {
 				$saved = array();
 			}
 			self::$cache = array_merge( self::defaults(), $saved );
-			if ( empty( self::$cache['privacy_page'] ) ) {
-				self::$cache['privacy_page'] = (int) get_option( 'wp_page_for_privacy_policy', 0 );
-			}
+			// Pages légales : fiche d'identité commune aux extensions Graph'in (Réglages > Identité du site).
+			self::$cache['privacy_page'] = (int) graphin_identity_get( 'privacy_page', 0 );
+			self::$cache['legal_page']   = (int) graphin_identity_get( 'legal_page', 0 );
 		}
 		return self::$cache;
 	}

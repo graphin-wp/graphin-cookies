@@ -11,6 +11,7 @@ Extension WordPress de consentement aux cookies, développée par Graph'in pour 
 - Page « Politique de cookies » créée à l'activation, générée à partir des services déclarés.
 - Couleurs reprises automatiquement d'Enfold (jeu de couleurs « Main Content »), puis de theme.json, puis du Customizer. Réglage manuel possible.
 - Ajoute un test positif dans Santé du site.
+- Pages de confidentialité et de mentions légales, nom et e-mail du responsable : lus dans la fiche d'identité commune aux extensions Graph'in (Réglages → Identité du site, bibliothèque `includes/graphin-identity/`). La fiche se remplit seule (Yoast, Rank Math, WordPress, Enfold, fouille des mentions légales, de la page contact et du pied de page) et se corrige à la main. La politique de cookies nomme le responsable et renvoie vers les mentions légales quand elles sont connues.
 
 ## Remplacement de Cookie Compliance
 

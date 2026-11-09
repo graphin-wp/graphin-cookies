@@ -48,7 +48,11 @@ class GCook_Migration {
 			if ( ! empty( $cn['see_more_opt'] ) && is_array( $cn['see_more_opt'] ) ) {
 				$opt = $cn['see_more_opt'];
 				if ( isset( $opt['link_type'] ) && 'page' === $opt['link_type'] && ! empty( $opt['id'] ) && get_post( (int) $opt['id'] ) ) {
-					$new['privacy_page'] = (int) $opt['id'];
+					graphin_identity_boot();
+					$manual = Graphin_Identity::manual();
+					if ( empty( $manual['privacy_page'] ) ) {
+						Graphin_Identity::set_manual( array( 'privacy_page' => (int) $opt['id'] ) );
+					}
 				}
 			}
 

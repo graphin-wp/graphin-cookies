@@ -28,6 +28,7 @@ define( 'GCOOK_SLUG', 'graphin-cookies' );
 
 require_once GCOOK_DIR . 'includes/graphin-identity/load.php';
 graphin_identity_use( 'cookies' );
+add_filter( 'graphin_identity_legacy_cookies', array( 'GCook_Options', 'legacy_identity' ) );
 require_once GCOOK_DIR . 'includes/class-options.php';
 require_once GCOOK_DIR . 'includes/class-services.php';
 require_once GCOOK_DIR . 'includes/class-colors.php';

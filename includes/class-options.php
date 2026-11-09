@@ -29,7 +29,6 @@ class GCook_Options {
 			'duration_months'  => 6,
 			'revision'         => 1,
 			'policy_page'      => 0,
-			'privacy_page'     => 0,
 			'ga4_id'           => '',
 			'gtm_id'           => '',
 			'meta_pixel_id'    => '',
@@ -56,9 +55,6 @@ class GCook_Options {
 				$saved = array();
 			}
 			self::$cache = array_merge( self::defaults(), $saved );
-			// Pages légales : fiche d'identité commune aux extensions Graph'in (Réglages > Identité du site).
-			self::$cache['privacy_page'] = (int) graphin_identity_get( 'privacy_page', 0 );
-			self::$cache['legal_page']   = (int) graphin_identity_get( 'legal_page', 0 );
 		}
 		return self::$cache;
 	}
@@ -82,7 +78,23 @@ class GCook_Options {
 		self::$cache = null;
 	}
 
+	/**
+	 * Page confidentialité choisie dans Cookies 1.0, reprise une fois par la
+	 * fiche d'identité si elle diffère de celle de WordPress.
+	 */
+	public static function legacy_identity( $values ) {
+		$saved = get_option( self::KEY, array() );
+		if ( is_array( $saved ) && ! empty( $saved['privacy_page'] ) && (int) $saved['privacy_page'] !== (int) get_option( 'wp_page_for_privacy_policy', 0 ) ) {
+			$values['privacy_page'] = (int) $saved['privacy_page'];
+		}
+		return $values;
+	}
+
+	/** Adresse d'une page : politique de cookies ici, pages légales dans la fiche d'identité commune. */
 	public static function page_url( $key ) {
+		if ( in_array( $key, array( 'privacy_page', 'legal_page' ), true ) ) {
+			return Graphin_Identity::page_url( $key );
+		}
 		$id = (int) self::get( $key );
 		if ( $id && 'publish' === get_post_status( $id ) ) {
 			return get_permalink( $id );

@@ -31,3 +31,4 @@ if ( is_multisite() ) {
 	gcook_uninstall_site();
 }
 delete_site_transient( 'gcook_gh_release' );
+delete_site_transient( 'ggh_' . substr( md5( 'graphin-wp/graphin-cookies' ), 0, 12 ) );

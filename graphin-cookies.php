@@ -3,7 +3,7 @@
  * Plugin Name:       Graph'in Cookies
  * Plugin URI:        https://github.com/graphin-wp/graphin-cookies
  * Description:       Bandeau de consentement aux cookies conforme aux recommandations de la CNIL. Blocage préalable des traceurs, Google Consent Mode v2, registre des consentements, politique de cookies générée. Reprend les couleurs du site.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            Graph'in
@@ -17,14 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GCOOK_VERSION', '1.1.0' );
+define( 'GCOOK_VERSION', '1.1.1' );
 define( 'GCOOK_DB_VERSION', '1' );
 define( 'GCOOK_FILE', __FILE__ );
 define( 'GCOOK_BASENAME', plugin_basename( __FILE__ ) );
 define( 'GCOOK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GCOOK_URL', plugin_dir_url( __FILE__ ) );
-define( 'GCOOK_REPO', 'graphin-wp/graphin-cookies' );
-define( 'GCOOK_SLUG', 'graphin-cookies' );
 
 require_once GCOOK_DIR . 'includes/graphin-identity/load.php';
 graphin_identity_use( 'cookies' );
@@ -39,7 +37,18 @@ require_once GCOOK_DIR . 'includes/class-blocker.php';
 require_once GCOOK_DIR . 'includes/class-frontend.php';
 require_once GCOOK_DIR . 'includes/class-shortcodes.php';
 require_once GCOOK_DIR . 'includes/class-admin.php';
-require_once GCOOK_DIR . 'includes/class-updater.php';
+require_once GCOOK_DIR . 'includes/class-graphin-gh-updater.php';
+
+Graphin_GH_Updater_V1::boot( array(
+	'repo'         => 'graphin-wp/graphin-cookies',
+	'slug'         => 'graphin-cookies',
+	'basename'     => GCOOK_BASENAME,
+	'version'      => GCOOK_VERSION,
+	'name'         => "Graph'in Cookies",
+	'description'  => "Bandeau de consentement aux cookies conforme aux recommandations de la CNIL.",
+	'requires_php' => '7.2',
+	'requires_wp'  => '5.6',
+) );
 require_once GCOOK_DIR . 'includes/class-health.php';
 
 register_activation_hook( __FILE__, array( 'GCook_Install', 'activate' ) );
@@ -53,7 +62,6 @@ function gcook_boot() {
 	GCook_Migration::init();
 	GCook_Shortcodes::init();
 	GCook_Health::init();
-	GCook_Updater::init();
 
 	if ( is_admin() ) {
 		GCook_Admin::init();

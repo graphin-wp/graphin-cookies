@@ -59,14 +59,15 @@ class GCook_Admin {
 		$new = array();
 
 		if ( 'bandeau' === $tab ) {
-			foreach ( array( 'title', 'accept', 'refuse', 'customize', 'save', 'skip', 'reopen' ) as $k ) {
-				if ( isset( $in[ $k ] ) ) {
-					$v         = sanitize_text_field( $in[ $k ] );
-					$new[ $k ] = '' !== $v ? $v : GCook_Options::defaults()[ $k ];
+			$defaults = GCook_Options::defaults();
+			foreach ( GCook_I18n::EDITABLE as $k ) {
+				foreach ( array( $k, $k . '_en' ) as $key ) {
+					if ( isset( $in[ $key ] ) ) {
+						$v = 'message' === $k ? sanitize_textarea_field( $in[ $key ] ) : sanitize_text_field( $in[ $key ] );
+						// Seul le message français peut rester vide ; les autres reprennent la valeur par défaut.
+						$new[ $key ] = ( '' !== $v || 'message' === $key ) ? $v : $defaults[ $key ];
+					}
 				}
-			}
-			if ( isset( $in['message'] ) ) {
-				$new['message'] = sanitize_textarea_field( $in['message'] );
 			}
 			$new['duration_months'] = isset( $in['duration_months'] ) ? max( 1, min( 13, absint( $in['duration_months'] ) ) ) : 6;
 			$new['policy_page']     = isset( $in['policy_page'] ) ? absint( $in['policy_page'] ) : 0;
@@ -193,15 +194,43 @@ class GCook_Admin {
 		<?php
 	}
 
+	/** Les champs de texte du bandeau, pour une langue ($suffix : '' ou '_en'). */
+	private static function banner_texts( $o, $suffix, array $desc = array() ) {
+		$labels = array(
+			'title'     => 'Titre',
+			'message'   => 'Message',
+			'accept'    => 'Bouton accepter',
+			'refuse'    => 'Bouton refuser',
+			'customize' => 'Bouton personnaliser',
+			'save'      => 'Bouton enregistrer',
+			'skip'      => 'Lien « continuer sans accepter »',
+			'reopen'    => 'Libellé de réouverture',
+		);
+		foreach ( $labels as $k => $label ) {
+			$name = $k . $suffix;
+			if ( 'message' === $k ) {
+				echo '<tr><th scope="row"><label for="gcook-' . esc_attr( $name ) . '">' . esc_html( $label ) . '</label></th><td><textarea class="large-text" rows="4" id="gcook-' . esc_attr( $name ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $o[ $name ] ) . '</textarea></td></tr>';
+				continue;
+			}
+			self::text( $name, $label, $o[ $name ], isset( $desc[ $k ] ) ? $desc[ $k ] : '' );
+		}
+	}
+
 	private static function render_banner( $o ) {
-		self::text( 'title', 'Titre', $o['title'] );
-		echo '<tr><th scope="row"><label for="gcook-message">Message</label></th><td><textarea class="large-text" rows="4" id="gcook-message" name="message">' . esc_textarea( $o['message'] ) . '</textarea></td></tr>';
-		self::text( 'accept', 'Bouton accepter', $o['accept'] );
-		self::text( 'refuse', 'Bouton refuser', $o['refuse'], 'La CNIL demande que refuser soit aussi simple qu’accepter : les deux boutons ont le même aspect.' );
-		self::text( 'customize', 'Bouton personnaliser', $o['customize'] );
-		self::text( 'save', 'Bouton enregistrer', $o['save'] );
-		self::text( 'skip', 'Lien « continuer sans accepter »', $o['skip'], 'Placé en haut du bandeau. Il vaut refus.' );
-		self::text( 'reopen', 'Libellé de réouverture', $o['reopen'], 'Texte du bouton rond et du shortcode <code>[graphin_cookies_reglages]</code>.' );
+		self::banner_texts(
+			$o,
+			'',
+			array(
+				'refuse' => 'La CNIL demande que refuser soit aussi simple qu’accepter : les deux boutons ont le même aspect.',
+				'skip'   => 'Placé en haut du bandeau. Il vaut refus.',
+				'reopen' => 'Texte du bouton rond et du shortcode <code>[graphin_cookies_reglages]</code>.',
+			)
+		);
+
+		if ( GCook_I18n::is_multilingual() ) {
+			echo '<tr><th scope="row" colspan="2"><h2>Textes en anglais</h2><p class="description">Affichés sur les pages qui ne sont pas en français.</p></th></tr>';
+			self::banner_texts( $o, '_en' );
+		}
 
 		echo '<tr><th scope="row"><label for="gcook-duration">Durée de conservation du choix</label></th><td><input type="number" min="1" max="13" id="gcook-duration" name="duration_months" value="' . esc_attr( $o['duration_months'] ) . '" class="small-text"> mois<p class="description">La CNIL recommande 6 mois. 13 mois maximum.</p></td></tr>';
 

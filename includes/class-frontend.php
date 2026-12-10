@@ -41,7 +41,7 @@ class GCook_Frontend {
 		$o    = GCook_Options::all();
 		$cats = array();
 		$svcs = GCook_Services::for_policy();
-		foreach ( GCook_Services::categories() as $id => $cat ) {
+		foreach ( GCook_I18n::categories( GCook_Services::categories() ) as $id => $cat ) {
 			$names = array();
 			foreach ( $svcs as $svc ) {
 				if ( $svc['cat'] === $id ) {
@@ -69,21 +69,7 @@ class GCook_Frontend {
 			'policy'    => GCook_Options::page_url( 'policy_page' ),
 			'privacy'   => GCook_Options::page_url( 'privacy_page' ),
 			'ph'        => GCook_Blocker::placeholder_template(),
-			't'         => array(
-				'title'     => $o['title'],
-				'message'   => $o['message'],
-				'accept'    => $o['accept'],
-				'refuse'    => $o['refuse'],
-				'customize' => $o['customize'],
-				'save'      => $o['save'],
-				'skip'      => $o['skip'],
-				'reopen'    => $o['reopen'],
-				'policy'    => 'Politique de cookies',
-				'privacy'   => 'Politique de confidentialité',
-				'always'    => 'Toujours actifs',
-				'services'  => 'Services concernés :',
-				'close'     => 'Fermer',
-			),
+			't'         => GCook_I18n::texts(),
 		);
 	}
 

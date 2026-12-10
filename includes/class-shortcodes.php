@@ -28,7 +28,7 @@ class GCook_Shortcodes {
 	public static function settings_link( $atts = array() ) {
 		$atts = shortcode_atts(
 			array(
-				'title' => GCook_Options::get( 'reopen' ),
+				'title' => GCook_I18n::text( 'reopen' ),
 				'label' => '',
 				'class' => '',
 			),

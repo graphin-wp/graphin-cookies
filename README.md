@@ -7,6 +7,7 @@ Extension WordPress de consentement aux cookies, développée par Graph'in pour 
 - Bandeau conforme aux recommandations de la CNIL : accepter et refuser ont le même poids, lien « Continuer sans accepter », choix par catégorie, choix conservé 6 mois puis redemandé.
 - Blocage préalable : Google Analytics, Tag Manager et le pixel Meta sont neutralisés dans le HTML tant que le visiteur n'a pas accepté, même s'ils ont été posés par WPCode ou par le thème. Les vidéos YouTube et Vimeo, les cartes Google Maps et les widgets Trustindex affichent un message à la place, avec un bouton pour les autoriser.
 - Google Consent Mode v2.
+- Sites multilingues (Polylang, WPML) : le bandeau passe en anglais sur les pages qui ne sont pas en français, avec ses propres textes modifiables dans les réglages. Le contenu de la page « Politique de cookies » générée reste en français.
 - Registre des consentements avec IP tronquée, export CSV, purge automatique.
 - Page « Politique de cookies » créée à l'activation, générée à partir des services déclarés.
 - Couleurs reprises automatiquement d'Enfold (jeu de couleurs « Main Content »), puis de theme.json, puis du Customizer. Réglage manuel possible.

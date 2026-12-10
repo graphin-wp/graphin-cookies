@@ -158,7 +158,11 @@ class GCook_Blocker {
 		$p    = GCook_Colors::palette();
 		$css  = 'html,body{margin:0;height:100%;}body{display:flex;align-items:center;justify-content:center;background:' . $p['soft'] . ';color:' . $p['text'] . ';font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center;}';
 		$css .= '.w{padding:16px;max-width:420px;}p{margin:0 0 12px;}button{cursor:pointer;border:0;border-radius:3px;padding:10px 16px;background:' . $p['primary'] . ';color:' . $p['on_primary'] . ';font:inherit;font-weight:600;}a{display:inline-block;margin-top:10px;color:' . $p['text'] . ';font-size:13px;}';
-		return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>' . $css . '</style></head><body><div class="w"><p>Ce contenu est fourni par <strong>{service}</strong>, qui peut déposer des cookies.</p><button type="button" onclick="try{parent.GCook.grant(\'{cat}\')}catch(e){}">Autoriser et afficher</button><br><a href="#" onclick="try{parent.GCook.open()}catch(e){};return false;">Paramétrer mes cookies</a></div></body></html>';
+		$en   = GCook_I18n::is_english();
+		$text = $en ? 'This content is provided by <strong>{service}</strong>, which may set cookies.' : 'Ce contenu est fourni par <strong>{service}</strong>, qui peut déposer des cookies.';
+		$ok   = $en ? 'Allow and show' : 'Autoriser et afficher';
+		$more = $en ? 'Cookie settings' : 'Paramétrer mes cookies';
+		return '<!doctype html><html lang="' . ( $en ? 'en' : 'fr' ) . '"><head><meta charset="utf-8"><style>' . $css . '</style></head><body><div class="w"><p>' . $text . '</p><button type="button" onclick="try{parent.GCook.grant(\'{cat}\')}catch(e){}">' . $ok . '</button><br><a href="#" onclick="try{parent.GCook.open()}catch(e){};return false;">' . $more . '</a></div></body></html>';
 	}
 
 	public static function placeholder( $service, $cat ) {

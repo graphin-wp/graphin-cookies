@@ -10,7 +10,7 @@ class GCook_Options {
 	private static $cache = null;
 
 	public static function defaults() {
-		return array(
+		return GCook_I18n::defaults() + array(
 			'title'            => 'Vos choix en matière de cookies',
 			'message'          => 'Ce site utilise des cookies pour mesurer son audience et afficher certains contenus externes comme les vidéos ou les cartes. Vous pouvez tout accepter, tout refuser ou choisir service par service. Vous pourrez changer d’avis à tout moment.',
 			'accept'           => 'Tout accepter',
@@ -92,13 +92,8 @@ class GCook_Options {
 
 	/** Adresse d'une page : politique de cookies ici, pages légales dans la fiche d'identité commune. */
 	public static function page_url( $key ) {
-		if ( in_array( $key, array( 'privacy_page', 'legal_page' ), true ) ) {
-			return Graphin_Identity::page_url( $key );
-		}
-		$id = (int) self::get( $key );
-		if ( $id && 'publish' === get_post_status( $id ) ) {
-			return get_permalink( $id );
-		}
-		return '';
+		$identity = in_array( $key, array( 'privacy_page', 'legal_page' ), true );
+		$id       = GCook_I18n::page_id( (int) ( $identity ? Graphin_Identity::get( $key, 0 ) : self::get( $key ) ) );
+		return $id && 'publish' === get_post_status( $id ) ? (string) get_permalink( $id ) : '';
 	}
 }
